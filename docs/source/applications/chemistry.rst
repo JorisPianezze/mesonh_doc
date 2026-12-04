@@ -49,7 +49,11 @@ Two examples are given below:
  
 * an idealised case, where the chemical fields are initialised from vertical profiles;
 * a real case, where the chemical fields are initialised and forced at the lateral boundaries from a large-scale chemistry model.
- 
+
+.. warning::
+
+   Ajouter le cas 0D ?
+
 .. toctree::
    :maxdepth: 1
  
