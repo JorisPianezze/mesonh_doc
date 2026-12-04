@@ -36,9 +36,15 @@ The chemistry module includes the following processes:
 * **Aerosols**: the module can be coupled with the ORILAM aerosol scheme (Tulet et al., 2005) and with the dust and sea-salt schemes. These
   schemes are described in a separate section.
 
-Running a simulation with chemistry
+Choose the chemical reactions scheme
 ----------------------------------------------------------------------------
- 
+
+Before running a Meso-NH simulation you need to define the chemistry reaction scheme you want to use. Meso-NH accepts the following scheme.
+You can generate your own chemistry scheme with ... program. This scheme is stored in BASIC.f90 file and you need to compile Meso-NH with this file to have the new chemistry reactional scheme.
+
+Run a simulation with chemistry
+----------------------------------------------------------------------------
+
 Two examples are given below:
  
 * an idealised case, where the chemical fields are initialised from vertical profiles;
