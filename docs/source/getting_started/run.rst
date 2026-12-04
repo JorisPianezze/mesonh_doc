@@ -22,7 +22,17 @@ Both categories are described in the following sections :
 
    run/ideal_cases.rst
    run/real_cases.rst
-   
+
 .. note::
 
    If you need other settings, please visit the :ref:`cases_catalogue` section.
+
+HPC
+*****************************************************************************
+
+Technical information to configure and optimise Meso-NH jobs on the HPC systems where Meso-NH is regularly run:
+
+.. toctree::
+   :maxdepth: 2
+
+   run/hpc.rst
