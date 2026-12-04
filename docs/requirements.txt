@@ -6,3 +6,4 @@ sphinx-treeview
 sphinx-togglebutton
 sphinx_design
 sphinxcontrib-mermaid
+myst-parser

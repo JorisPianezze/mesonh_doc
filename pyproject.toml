@@ -6,3 +6,28 @@ build-backend = "flit_core.buildapi"
 name = "Meso-NH"
 authors = [{name = "Meso-NH's team", email = "mesonhsupport@utoulouse.fr"}]
 dynamic = ["version", "description"]
+# sphinx-treeview requires Python >= 3.11
+requires-python = ">=3.11"
+
+# Dependencies needed to build the documentation locally.
+# Keep this list in sync with docs/requirements.txt (used by Read the Docs).
+#
+#   python3 -m venv venv
+#   source venv/bin/activate
+#   pip install --upgrade pip        # pip >= 25.1 is needed for --group
+#   pip install --group docs
+#   cd docs && make html             # output in docs/build/html
+#
+# or, with uv:  uv venv && uv pip install --group docs
+[dependency-groups]
+docs = [
+    "sphinx",
+    "sphinx-rtd-theme",
+    "sphinxcontrib-bibtex",
+    "sphinxcontrib-mermaid",
+    "sphinx-substitution-extensions",
+    "sphinx-treeview",
+    "sphinx-togglebutton",
+    "sphinx-design",
+    "myst-parser",
+]
