@@ -5,7 +5,6 @@ Chemistry
 
    This section is not finished yet.
 
-
 General Description
 ----------------------------------------------------------------------------
  
@@ -16,8 +15,14 @@ interact with the resolved and parameterized physics at every time step. No sepa
 The chemistry module can be used at every scale Meso-NH covers, from the regional scale (air quality, transboundary pollution, long-range
 transport) to the cloud scale and to large-eddy simulations (chemistry in convective clouds, chemical processes in the boundary layer). It is
 compatible with grid nesting and with the parallelisation of the model.
+
+.. warning::
  
-The module includes the following processes:
+   Chemistry significantly increases the cost of a simulation. Around 100 additional scalar variables have to be transported, and the
+   chemical system has to be solved at every grid point and every time step. The chemical solver usually dominates the computing time.
+   Optimised compilation options are strongly recommended for production runs.
+
+The chemistry module includes the following processes:
  
 * **Gas-phase chemistry**: the chemical reactions between gaseous species of a reduced chemical mechanism (e.g. ReLACS, Crassier et al., 2000), including photolysis. Implementation in :ref:`aclib` externalized library.
 * **Cloud chemistry**: the gas/liquid mass transfer of soluble species into cloud droplets and raindrops, aqueous-phase reactions, pH, and the
@@ -31,24 +36,13 @@ The module includes the following processes:
 * **Aerosols**: the module can be coupled with the ORILAM aerosol scheme (Tulet et al., 2005) and with the dust and sea-salt schemes. These
   schemes are described in a separate section.
 
-.. note::
- 
-   Chemistry significantly increases the cost of a simulation. Around
-   100 additional scalar variables have to be transported, and the
-   chemical system has to be solved at every grid point and every time
-   step. The chemical solver usually dominates the computing time.
-   Optimised compilation options are strongly recommended for production
-   runs.
-
 Running a simulation with chemistry
 ----------------------------------------------------------------------------
  
 Two examples are given below:
  
-* an idealised case, where the chemical fields are initialised from
-  vertical profiles;
-* a real case, where the chemical fields are initialised and forced at
-  the lateral boundaries from a large-scale chemistry model.
+* an idealised case, where the chemical fields are initialised from vertical profiles;
+* a real case, where the chemical fields are initialised and forced at the lateral boundaries from a large-scale chemistry model.
  
 .. toctree::
    :maxdepth: 1
