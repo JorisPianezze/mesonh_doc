@@ -20,7 +20,7 @@ compatible with grid nesting and with the parallelisation of the model.
  
    Chemistry significantly increases the cost of a simulation. Around 100 additional scalar variables have to be transported, and the
    chemical system has to be solved at every grid point and every time step. The chemical solver usually dominates the computing time.
-   Optimised compilation options are strongly recommended for production runs.
+   Optimised compilation options are strongly recommended for production runs. **METTRE UN CHIFFRE**
 
 The chemistry module includes the following processes:
  
