@@ -1,67 +1,79 @@
-DOUBLE_GRIDNESTING
-=======
+Chained two-domain simulations (DOUBLE_GRIDNESTING)
+====================================================
 
 Case description
 ----------------
-Two-domain double grid nesting coupling case. This test verifies the coupling between two grids with different horizontal resolutions, where the second domain inherits from the first one and then spawns a child domain. Tests both INIT and CPL (coupling) modes.
+This technical case checks the chaining of two independent two-domain simulations, the second one being forced by the outputs of
+the first one, so that the four domains are nested as dom1 > dom2 > dom3 > dom4:
+
+- **SIMU1**: a classical two-domain simulation (7.5 km and 2.5 km) over the Toulouse area, initialized from the ECMWF analysis
+  of 10 August 2003 (2003 heat wave), without coupling file;
+- **SIMU2**: a second two-domain simulation (2.5 km and 500 m) whose domain 3 is defined on the grid of domain 2 of SIMU1
+  (``IDXRATIO=1``) and whose initial and coupling files are produced by SPAWNING and PREP_REAL_CASE from the outputs of SIMU1.
+
+It is the reference workflow to downscale a Meso-NH simulation with another Meso-NH simulation (offline nesting), for example to
+run a high-resolution LES forced by a mesoscale simulation.
+
+.. note::
+
+   You can find the workflow as well as the namelists and the scripts to launch this case here :
+
+   .. treeview::
+
+      - :dir:`folder` |MNH_directory_extract_current|/examples/integration_cases/local/DOUBLE_GRIDNESTING
+
+        - :dir:`folder` SIMU1 : 001_pgd1, 002_pgd2, 003_prep_nest_pgd, 004_prep_real_d1, 005_spawning, 006_prep_real_d2, 007_run
+        - :dir:`folder` SIMU2 : 001_pgd3, 002_pgd4, 003_prep_nest_pgd, 004_spawning_d2tod3_INIT, 005_prep_real_d3_INIT, 006_spawning_d2tod3_CPL1, 007_prep_real_d3_CPL1, 008_spawning_d4, 009_prep_real_d4, 010_run
+
+   ``make`` runs SIMU1 then SIMU2 (see ``readme``). There is no plot.
 
 Configuration
 ----------------
 .. csv-table::
-   :header: Parameter, Value
-   :widths: 30, 30
+   :header: Parameter, SIMU1 (dom1 / dom2), SIMU2 (dom3 / dom4)
+   :widths: 30, 30, 30
 
-   Category, Technical cases
-   NMODEL, 2
-   XTSTEP, 100.
-   XSEGLEN, 3600.
-   NITR, 12
-   CCLOUD, ICE3
-   CTURB, TKEL
-   CRAD, ECMW
-   CDCONV, KAFR
-   CSCONV, EDKF
-   NDTRATIO(2), 2
-   XWAY(2), 2.
+   Horizontal grid, 27 x 27 (7.5 km) / 30 x 30 (2.5 km ; ratio 3), 20 x 20 (2.5 km ; ratio 1 on dom2) / 25 x 25 (500 m ; ratio 5)
+   Vertical grid, 50 levels (20 m at the ground stretched to 700 m), same
+   Initial / boundary conditions, ECMWF analysis of 10 August 2003 00 UTC (no coupling file), SIMU1 dom2 outputs (initial file + 1 coupling file)
+   Integration length, 3600 s, 3600 s
+   Time step, 100 s / 50 s, 60 s / 30 s
+   Advection, WENO5 + RK53 / PPM_01, same
+   Turbulence, TKEL 1D (BL89), same
+   Deep / shallow convection, KAFR (outer domain) / EDKF, same
+   Cloud scheme, ICE3, ICE3
+   Radiation, ECMW, ECMW
 
 Steps
 ----------------
 .. csv-table::
-   :header: Step, Script
-   :widths: 30, 30
+   :header: Step, Description
+   :widths: 30, 50
 
-   SIMU1_001_pgd1, run_prep_pgd
-   SIMU1_002_pgd2, run_prep_pgd
-   SIMU1_003_prep_nest_pgd, run_prep_nest
-   SIMU1_004_prep_real_d1, run_prep_real_case
-   SIMU1_005_spawning, run_spawning
-   SIMU1_006_prep_real_d2, run_prep_real_case
-   SIMU1_007_run, run_mesonh
-   SIMU2_001_pgd3, run_prep_pgd
-   SIMU2_002_pgd4, run_prep_pgd
-   SIMU2_003_prep_nest_pgd, run_prep_nest
-   SIMU2_004_spawning_d2tod3_INIT, run_spawning
-   SIMU2_005_prep_real_d3_INIT, run_prep_real_case
-   SIMU2_006_spawning_d2tod3_CPL1, run_spawning
-   SIMU2_007_prep_real_d3_CPL1, run_prep_real_case
-   SIMU2_008_spawning_d4, run_spawning
-   SIMU2_009_prep_real_d4, run_prep_real_case
-   SIMU2_010_run, run_mesonh
+   SIMU1/001-003, PGD of dom1 and dom2 and PREP_NEST_PGD
+   SIMU1/004-006, PREP_REAL_CASE of dom1 (GRIB) ; SPAWNING and PREP_REAL_CASE of dom2
+   SIMU1/007_run, two-domain run
+   SIMU2/001-003, PGD of dom3 (from PGD2) and dom4 and PREP_NEST_PGD
+   SIMU2/004-007, initial file (INIT) and coupling file (CPL1) of dom3 from SIMU1 dom2 outputs (SPAWNING + PREP_REAL_CASE)
+   SIMU2/008-009, SPAWNING and PREP_REAL_CASE of dom4 from the initial file of dom3
+   SIMU2/010_run, two-domain run forced by SIMU1
 
 Specificities
 ----------------
-- Two simulation setups (SIMU1 and SIMU2)
-- Double grid nesting: different horizontal resolutions per domain
-- Tests both INIT and CPL nesting modes
-- WENO-K advection scheme (5th order)
-- EDKF subgrid convection scheme
+**Technical specificities**
+
+- The first PGD of SIMU2 (PGD3) must be defined with respect to the second PGD of SIMU1 (PGD2)
+- The SPAWNING + PREP_REAL_CASE pair must be repeated for each coupling file wanted for dom3
+- Initial and coupling files produced from Meso-NH outputs (``HATMFILETYPE='MESONH'``)
 
 Validation
 ----------------
-- Coupling between two grids with different resolutions
-- INIT vs CPL mode nesting comparison
-- Mass flux and cloud coupling
+No figure: the case checks that the whole chain runs and that the second simulation is correctly forced by the first one.
 
-Numerical ressources
+Numerical resources
+--------------------
+1 to a few cores, a few minutes (local case).
+
+References
 ----------------
-Single CPU (1 node, 1 core)
+- :cite:t:`lac_overview_2018`

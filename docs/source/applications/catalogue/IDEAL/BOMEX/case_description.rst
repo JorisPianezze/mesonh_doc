@@ -4,8 +4,15 @@ Marine shallow cumulus convection (BOMEX)
 Case description
 ----------------
 
-The Barbados Oceanographic and Meteorological Experiment (BOMEX) case simulates shallow cumulus convection over tropical ocean and is commonly used to evaluate shallow
-convection parameterizations and Large Eddy Simulation configurations. It is based on :cite:t:`siebesma_large_2003`.
+The Barbados Oceanographic and Meteorological Experiment (BOMEX) case simulates non-precipitating trade-wind shallow cumulus
+convection over the tropical ocean, in steady state, as defined in the LES intercomparison of :cite:t:`siebesma_large_2003`.
+Surface fluxes and large-scale forcings (subsidence, radiative cooling and moisture advection) are constant, so that the cloud
+layer (between about 500 m and 1500 m) reaches a quasi-stationary state after about 3 h.
+
+Because the cloudy boundary layer is steady and well documented, BOMEX is the classical case to evaluate the shallow convection
+mass-flux parameterization (EDKF, :cite:t:`pergaud_parameterization_2009`) together with the 1D turbulence scheme and the
+subgrid cloud scheme: entrainment/detrainment, mass-flux profile and cloud fraction can be compared directly to the
+intercomparison LES. In Meso-NH it is run in single-column mode.
 
 .. warning::
 
@@ -49,10 +56,10 @@ Numerical set-up
            - 40 km
 
          * - Vertical grid
-           - 75 levels (0–3000 m)
+           - 75 levels (0–3000 m, manual grid)
 
          * - Vertical spacing
-           - 40–300 m stretched grid
+           - Constant 40 m
 
    .. tab-item:: Dynamics
 
@@ -69,8 +76,14 @@ Numerical set-up
          * - Time step
            - 120 s
 
+         * - Advection (momentum)
+           - CEN4TH + RKC4
+
+         * - Lateral boundary condition
+           - Cyclic
+
          * - Coriolis force
-           - Enabled
+           - Enabled (latitude 15°N)
 
    .. tab-item:: Physics
 
@@ -82,7 +95,7 @@ Numerical set-up
            - Configuration
 
          * - Turbulence
-           - TKEL (1D, BL89)
+           - TKEL (1D, BL89 mixing length)
 
          * - Cloud microphysics
            - ICE3
@@ -130,13 +143,39 @@ Numerical set-up
            - Value
 
          * - LES diagnostics
-           - Averages over 18000–21600 s
+           - ``LLES_MEAN``, sampled every 300 s, averaged over 18000–21600 s (5 h – 6 h)
+
+Specificities
+------------------------
+**Scientific specificities**
+
+- Steady trade-wind cumulus over the ocean (no precipitation, no diurnal cycle)
+- Prescribed constant surface fluxes and large-scale forcings (geostrophic wind, subsidence, radiative cooling, moisture advection)
+
+**Technical specificities**
+
+- Single column (1 x 1 point), surface fluxes forced through ``NAM_IDEAL_FLUX`` (no surface scheme)
+- Large-scale forcing activated with ``LFORCING=T`` and ``NAM_FRC``
+- Shallow convection scheme EDKF coupled to the 1D turbulence scheme and to ICE3 (subgrid condensation)
 
 Validation
 ------------------------
+The figure (``plot_BOMEX.py``) shows, averaged over the 6th hour, the profiles of potential temperature, cloud and rain mixing
+ratios, subgrid TKE and subgrid fluxes of θ\ :sub:`l` and r\ :sub:`t`. They are to be compared with the LES ensemble of
+:cite:t:`siebesma_large_2003` (cloud base around 500 m, cloud top around 1500 m, no rain).
 
 .. figure:: BOMEX.png
    :scale: 50 %
    :alt: Figure for BOMEX
 
-   Figure for BOMEX
+   Figure for BOMEX (see also :download:`BOMEX.pdf`)
+
+Numerical resources
+------------------------
+1 core, a few minutes (local case).
+
+References
+------------------------
+- :cite:t:`siebesma_large_2003`
+- :cite:t:`pergaud_parameterization_2009`
+- :cite:t:`bougeault_parameterization_1989` (BL89 mixing length)

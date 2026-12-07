@@ -1,9 +1,31 @@
-FANNY
-======
+Mediterranean convective event (FANNY)
+=======================================
 
 Case description
 ----------------
-The FANNY case is a real supercell simulation during the FANNY IOP (Intensive Observation Period). This case tests deep convective cloud and mesocyclone structures with different microphysics configurations.
+The FANNY case is a 24 h simulation at 2.5 km resolution of a convective event over south-eastern France and the north-western
+Mediterranean, starting on 3 September 2008 at 06 UTC, initialized and coupled every 3 h with the AROME analyses. The
+configuration (one 625 km x 562 km domain, 40 levels, WENO5 advection, EDKF shallow convection, 1D turbulence) is close to that
+of an operational convection-permitting model.
+
+The case is used to evaluate the microphysics schemes on organized deep convection in a realistic environment (precipitation
+amounts and location, radar reflectivity): ICE3 with and without the reorganized code (``LRED``), the representation of the
+horizontal turbulent fluxes by the Leonard terms, and LIMA with different aerosol initializations and numbers of moments. A
+reproducibility test (same run on different numbers of cores) is also provided.
+
+.. note::
+
+   You can find the workflow as well as the namelists and the scripts to launch this case here :
+
+   .. treeview::
+
+      - :dir:`folder` |MNH_directory_extract_current|/examples/integration_cases/hpc/FANNY
+
+        - :dir:`folder` ICE3, ICE3_LRED, ICE3_LRED_MOENG, LIMA, LIMA_CAMS, LIMA_v222222 : one directory per variant (``run_pgd``, ``run_prep_real_case``, ``run_mesonh``, ``run_diag``)
+        - :dir:`folder` REPRO_DEBUG : reproducibility test (``run_mesonh_EXPE1``, ``run_mesonh_EXPE2``, see ``readme``)
+        - :dir:`folder` PYTHON : plots
+
+   Each job submits the next one. The AROME GRIB files are read from ``$HOME/SAVE/GRIB_KTEST``.
 
 Configuration
 ----------------
@@ -11,31 +33,34 @@ Configuration
    :header: Parameter, Value
    :widths: 30, 30
 
-   Category, Real cases
-   Dynamics, 3D LES
-   Horizontal grid spacing, 2500 m
-   Vertical levels, 40
-   Integration length, 10800 s (3 hours)
-   Time step, 5 s
-   Turbulence, TKEL (3D)
-   Cloud scheme, ICE3 or LIMA
-   Deep convection, NONE
+   Category, Real case
+   Grid, conformal projection centred on 43.6°N / 5.3°E
+   Horizontal grid, 250 x 225 points (2.5 km: 625 km x 562 km)
+   Vertical grid, 40 levels (manual grid: 72 m at the ground)
+   Initial / boundary conditions, AROME analyses every 3 h (3 September 2008 06 UTC to 4 September 06 UTC)
+   Integration length, 86400 s (24 h)
+   Time step, 10 s (ICE3) ; 20 s (ICE3_LRED*) ; 30 s (LIMA_v222222) ; 60 s (LIMA ; LIMA_CAMS)
+   Advection, WENO5 + RK53 (momentum) / PPM_01
+   Lateral boundary conditions, open
+   Turbulence, TKEL 1D (BL89)
    Shallow convection, EDKF
-   Radiation, ECMW
+   Cloud scheme, ICE3 or LIMA
+   Radiation, ECMW (ECRA for LIMA and LIMA_v222222)
+   Deep convection, NONE
 
 Declination
-----------
+-------------
 .. csv-table::
    :header: Configuration, Cloud scheme, Description
-   :widths: 30, 30, 30
+   :widths: 25, 15, 60
 
-   FANNY/ICE3, ICE3, ICE3 with LRED=F
-   FANNY/ICE3_LRED, ICE3, ICE3 with LRED=T
-   FANNY/ICE3_LRED_MOENG, ICE3, ICE3 with LRED=T and turbulence Moeng terms
-   FANNY/LIMA, LIMA, default values of LIMA
-   FANNY/LIMA_CAMS, LIMA, LIMA with CAMS aerosols
-   FANNY/LIMA_v222222, LIMA, LIMA variant 2 moment prognostic equations for all hydrometeors
-   FANNY/REPRO_DEBUG, LIMA, Reproducibility debug
+   FANNY/ICE3, ICE3, ICE3 with the former code (``LRED=F``)
+   FANNY/ICE3_LRED, ICE3, ICE3 with the reorganized code (``LRED=T`` ; default)
+   FANNY/ICE3_LRED_MOENG, ICE3, as ICE3_LRED + horizontal turbulent fluxes from the Leonard terms (``LLEONARD=T``)
+   FANNY/LIMA, LIMA, LIMA with default settings ; ecRad
+   FANNY/LIMA_CAMS, LIMA, LIMA with 3 CCN modes (sea salt / ammonium sulfate / SOA) and IFN initialized from CAMS
+   FANNY/LIMA_v222222, LIMA, full two-moment LIMA (c r i s g h) with process splitting ; ecRad
+   FANNY/REPRO_DEBUG, ICE3, 1 h runs on 200 and 100 cores to check the reproducibility (residual divergence in the listing)
 
 Steps
 ----------------
@@ -43,37 +68,45 @@ Steps
    :header: Step, Script
    :widths: 30, 30
 
-   001_pgd, run_pgd
-   002_prep_real, run_prep_real_case
-   003_mesonh, run_mesonh
+   PGD, run_pgd
+   Initial and coupling files (AROME), run_prep_real_case
+   Run, run_mesonh
+   Diagnostics, run_diag
+   Plots, PYTHON/run_python
 
 Specificities
 ----------------
 **Scientific specificities**
 
-- Real case supercell simulation
-- LIMA microphysics with aerosol activation
-- Mesocyclone development
-- ICE3 and LIMA comparisons
-- CAMS aerosol scheme variants
+- Organized deep convection over the Mediterranean area in a convection-permitting configuration
+- Sensitivity of precipitation to the microphysics (one/two-moment, aerosols) and to the horizontal turbulent fluxes
 
 **Technical specificities**
 
-- 2.5km horizontal resolution
-- 40 vertical levels
-- WENO advection scheme (order 5)
-- Real case initialization from observations
+- Initial and coupling files from AROME GRIB analyses
+- Same PGD and initial state for all the variants
+- Reproducibility test with different domain decompositions (``REPRO_DEBUG``, to be run one experiment at a time)
 
 Validation
 ----------------
-- Radar reflectivity comparison
-- Storm structure evolution
-- Mesocyclone track
+The figures show, for each variant, the orography, the wind and potential temperature at the first level, the accumulated
+precipitation and the simulated radar reflectivity (RARE), to compare the precipitation patterns between the schemes.
 
-Numerical ressources
-----------------
-20 nodes, 320 cores (MPI parallel)
+Numerical resources
+--------------------
+Values of the SBATCH headers (Météo-France Belenos).
+
+.. csv-table::
+   :header: Configuration, Step, Resources, Time limit
+   :widths: 25, 25, 25, 25
+
+   FANNY (each variant), prep_real_case, 1 node / 16 cores, 4 h
+   FANNY/ICE3*, mesonh, 20 nodes / 320 cores, 1 h 30 to 2 h 10
+   FANNY/LIMA*, mesonh, 10 nodes / 320 cores, 1 h to 4 h
+   FANNY/REPRO_DEBUG, mesonh, 200 cores / 100 cores, 20 min each
 
 References
 ----------------
-- FANNY campaign observations (1997)
+- :cite:t:`pinty_mixed-phase_1998` (ICE3)
+- :cite:t:`vie_lima_2016` (LIMA)
+- :cite:t:`pergaud_parameterization_2009` (EDKF)
