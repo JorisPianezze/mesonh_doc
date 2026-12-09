@@ -23,6 +23,10 @@ NAM_LUNIT2_SPA
 
 * :code:`YDOMAIN` : name of the file which defines the domain for model 2. If a domain file is provided for YDOMAIN, then all the information of namelist NAM\_GRID2\_SPA will be ignored. 
 
+  .. warning::
+
+     Only the grid is taken from the YDOMAIN file: the orography of the spawned file is interpolated from file 1, and its embedded PGD data (with :code:`LSPAWN_SURF=.TRUE.`) are those of CINIFILEPGD zoomed onto the grid of model 2. A file spawned with YDOMAIN must therefore go through :ref:`prep_real_case` (with :code:`HPGDFILE` = the YDOMAIN file) before being used by :ref:`mesonh`. Since Meso-NH 6.1, MESONH (as CINIFILE or CINIFILEPGD) and PREP_REAL_CASE (as HPGDFILE) stop with an error if they are given such a spawned file.
+
 * :code:`YSPAFILE` : optional name of the spawned Meso-NH file 2 (output file). If the user does not specify this name, or if YSPAFILE = CINIFILE, the code builds the spawned Meso-NH file name as:
 
   * YSPAFILE = CINIFILE.spaYSPANBR
