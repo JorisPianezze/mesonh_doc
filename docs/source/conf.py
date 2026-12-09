@@ -1,5 +1,6 @@
 # Adapt this configuration file to new READTHEDOCS
 
+import datetime
 import urllib.request
 import os
 import re
@@ -65,11 +66,16 @@ if os.environ.get("READTHEDOCS", "") == "True":
 # -- Project information
 
 project   = 'Meso-NH'
-copyright = '2026, Meso-NH\'s support'
+copyright = f'{datetime.date.today().year}, Meso-NH\'s support'
 author    = 'Meso-NH\'s support'
 
-release = '6.0'
-version = '6.0.0'
+# Meso-NH version documented by this branch: the only line to change at a release.
+# Also used by rst_prolog below, and read by tools/update_docs.sh of the Meso-NH repository.
+mnh_version = (6, 0, 1)
+_x, _y, _z = mnh_version
+version = f'{_x}.{_y}'        # short X.Y
+release = f'{_x}.{_y}.{_z}'   # full X.Y.Z
+
 
 # -- General configuration
 
@@ -134,14 +140,14 @@ html_theme_options = {
 # -- Options for EPUB output
 epub_show_urls = 'footnote'
 
-rst_prolog = """
-.. |MNH_branch_current| replace:: MNH-6-0
-.. |MNH_pack_current| replace:: PACK-MNH-V6-0-1
-.. |MNH_x_version_current| replace:: 6
-.. |MNH_xy_version_current| replace:: 6.0
-.. |MNH_xyz_version_current| replace:: 6.0.1
-.. |MNH_xyz_version_hyphen_current| replace:: 6-0-1
-.. |MNH_directory_extract_current| replace:: MNH-V6-0-1
+rst_prolog = f"""
+.. |MNH_branch_current| replace:: MNH-{_x}-{_y}
+.. |MNH_pack_current| replace:: PACK-MNH-V{_x}-{_y}-{_z}
+.. |MNH_x_version_current| replace:: {_x}
+.. |MNH_xy_version_current| replace:: {version}
+.. |MNH_xyz_version_current| replace:: {release}
+.. |MNH_xyz_version_hyphen_current| replace:: {_x}-{_y}-{_z}
+.. |MNH_directory_extract_current| replace:: MNH-V{_x}-{_y}-{_z}
 .. |NCOMPRPARAMNOTSET| replace:: -888
 .. |NNEGUNDEF| replace:: -999
 .. |NUNDEF| replace:: 999
