@@ -3,18 +3,15 @@
 Namelist catalogue
 ============================================
 
-This catalogue describes the integration cases available in :dir:`folder` |MNH_directory_extract_current|/examples/integration_cases.
-Each case is a directory of numbered steps (PGD, PREP_IDEAL_CASE or PREP_REAL_CASE, SPAWNING, MESONH, DIAG, plots), each step
-holding its namelists and a ``run_*`` / ``clean_*`` script. The tables below summarize the grids, the dynamics and the physics of
+This catalogue describes the integration cases available in :dir:`folder` /examples/integration_cases.
+The tables below summarize the grids, the dynamics and the physics of
 the cases so that they can be compared; each case (or group of cases) has a technical sheet giving its scientific purpose, the
 steps to launch it, its specificities, its validation, the numerical resources and references.
 
 .. note::
 
-   - Cases in ``integration_cases/local`` run on a workstation (single node, from minutes to an hour): ``make`` in the case
-     directory runs the steps in order, ``make clean`` removes the outputs; ``run_all_LOCAL`` runs them all.
-   - Cases in ``integration_cases/hpc`` need a cluster. Their SBATCH headers are set for Météo-France's Belenos (128 cores per
-     node): each job submits the next one, and ``run_all_BELENOS`` submits the first step of every case.
+   - Cases in ``integration_cases/local`` run on a workstation (single node, from minutes to an hour)
+   - Cases in ``integration_cases/hpc`` need a cluster. Their SBATCH headers are set for Météo-France's HPC Belenos
    - All scripts expect the environment of a build: ``. conf/profile_mesonh-$XYZ`` first.
    - Some cases need user routines compiled with ``make user`` (``VER_USER``): COPT81, FIRE_1D, GABLS1, IBM, SUPERCELL, STERAO,
      HAIC and CHARMEX (RELACS). ``integration_cases/tools/set_profile_user.sh`` creates the corresponding profiles.
@@ -23,9 +20,6 @@ steps to launch it, its specificities, its validation, the numerical resources a
      http://mesonh.aero.obs-mip.fr/mesonh/dir_doc/dir_namelist_examples/GRIB_KTEST/.
    - The historical KTEST pack (``examples/test_cases``) and the tutorials (``examples/tutorials``) are not described here.
 
-In the tables, *Dz* is the vertical grid spacing near the ground, *LBC* the lateral boundary conditions, and the turbulence is
-written as dimension-mixing length (e.g. 1D-BL89 = ``CTURBDIM='1DIM'``, ``CTURBLEN='BL89'``). For nested configurations, one line
-is given per domain.
 
 Idealized cases
 ---------------------
@@ -312,7 +306,6 @@ Applicative cases
    IDEAL/FOG_1D/case_description.rst
    IDEAL/Reunion/case_description.rst
    IDEAL/BLAZE/case_description.rst
-   IDEAL/FOREFIRE/case_description.rst
    IDEAL/SNOW_BLOW/case_description.rst
    IDEAL/OCEAN_LES/case_description.rst
    IDEAL/IBM-CUBE/case_description.rst
@@ -338,7 +331,6 @@ Applicative cases
    "Reunion", "3D", "72x80x50", "1500m", "50m", "5s", "OPEN", "1200s"
    "BLAZE (local)", "3D", "100x50x30", "25m", "10m", "1s / 2s", "OPEN", "600s"
    "BLAZE_OROG", "3D", "200x30x80", "25m", "10m", "1s", "OPEN", "9000s"
-   "FOREFIRE/01_MERGING_FRONTS", "3D", "30x20x50", "80m", "40m", "0.5s", "OPEN", "1800s"
    "BLOWSNOW_c1b1D", "1D", "1x1x70", "-", "6m", "0.5s", "CYCL", "1200s"
    "SNOW_BLOW", "3D", "60x60x70", "50m", "10m", "1.5s", "OPEN", "3h"
    "OCEAN_LES", "3D", "128x128x100", "125m", "20m", "30s / 10s", "CYCL", "1h + 6h"
@@ -373,7 +365,6 @@ Applicative cases
    "Reunion", "CEN4TH", "SURFEX (real PGD)", "ECMW", "1D-BL89", "None", "ICE3", "None"
    "BLAZE (local)", "WENO3", "SURFEX + Blaze", "None", "None", "None", "None", "None"
    "BLAZE_OROG", "CEN4TH", "SURFEX + Blaze", "None", "None", "None", "None", "None"
-   "FOREFIRE/01_MERGING_FRONTS", "CEN4TH", "SURFEX + ForeFire", "ECMW", "3D-DELT", "None", "ICE3", "None"
    "BLOWSNOW_c1b1D", "WENO5", "ISBA-Crocus + blowing snow", "None", "1D-BL89", "None", "None", "None"
    "SNOW_BLOW", "WENO5", "ISBA-Crocus + blowing snow", "FIXE", "3D-DEAR", "None", "ICE3", "None"
    "OCEAN_LES", "CEN4TH", "surface cooling (ocean)", "None", "1D-DELT", "None", "None", "None"
@@ -403,6 +394,7 @@ by PREP_REAL_CASE.
    REAL/DUST/case_description.rst
    REAL/FANNY/case_description.rst
    REAL/FOG_3D/case_description.rst
+   REAL/FOREFIRE/case_description.rst
    REAL/HAIC/case_description.rst
    REAL/ICART2M/case_description.rst
    REAL/ICCARE_CORSE/case_description.rst
@@ -427,6 +419,7 @@ by PREP_REAL_CASE.
    "DUST", "30x30x30", "30km", "100m", "120s", "72h", "2000-09-24", "IFS", "West Africa"
    "FANNY", "250x225x40", "2500m", "72m", "10s to 60s", "24h", "2008-09-03", "AROME", "South-East France"
    "FOG_3D", "300x300x34", "500m", "0.8m", "4s", "12h", "2009-02-27", "AROME", "Paris area"
+   "FOREFIRE/01_MERGING_FRONTS", "3D", "30x20x50", "80m", "40m", "0.5s", "OPEN", "1800s"
    "HAIC", "360x250x70", "2500m", "30m", "10s", "24h", "2015-05-29", "AROME", "French Guiana"
    "HAIC_LIMADUST", "256x256x70", "4000m", "20m", "3s", "18h", "2015-05-16", "IFS + CAMS", "French Guiana"
    "ICART2M", "30x30x60", "15km", "60m", "120s", "6h", "2004-08-10", "IFS + MOCAGE", "North America (Great Lakes)"
@@ -456,6 +449,7 @@ by PREP_REAL_CASE.
    "DUST", "WENO5", "SURFEX (dust emission)", "ECMW", "1D-BL89", "KAFR", "ICE3", "KAFR", "dust"
    "FANNY", "WENO5", "SURFEX", "ECMW / ECRA", "1D-BL89", "EDKF", "ICE3 / LIMA", "None", "None (CAMS for LIMA_CAMS)"
    "FOG_3D", "CEN4TH", "SURFEX", "ECMW / ECRA", "1D-BL89", "None", "ICE3 / LIMA", "None", "None"
+   "FOREFIRE/01_MERGING_FRONTS", "CEN4TH", "SURFEX + ForeFire", "ECMW", "3D-DELT", "None", "ICE3", "None"
    "HAIC", "CEN4TH", "SURFEX", "ECMW", "1D-BL89", "EDKF", "ICE3 / LIMA", "None", "None"
    "HAIC_LIMADUST", "CEN4TH", "SURFEX", "ECRA", "1D-BL89", "EDKF", "LIMA", "None", "dust + CAMS"
    "ICART2M", "default", "SURFEX", "ECMW", "1D-BL89", "EDKF", "ICE3", "KAFR", "ReLACS"
