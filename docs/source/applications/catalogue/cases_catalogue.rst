@@ -275,23 +275,125 @@ Academic cases
    IDEAL/HYDRO/case_description.rst
    IDEAL/COLD_BUBBLE/case_description.rst
 
-.. csv-table:: Academic cases: grids and dynamics
-   :header: "Name", "Dim.", "Nb pts", "Dx", "Dz", "Dt", "LBC", "Duration"
-   :widths: 5, 3, 3, 3, 3, 5, 5, 5
+.. tab-set::
 
-   "2Drelief", "2D", "256x1x48", "5000m", "40m", "60s", "OPEN (x) / CYCL (y)", "3h"
-   "3Drelief", "3D", "128x96x72", "2000m", "250m", "80s", "OPEN", "10000s"
-   "HYDRO", "2D", "90x1x121", "2000m", "250m", "10s", "CYCL", "15000s"
-   "COLD_BUBBLE", "2D", "1024x1x128", "50m", "50m", "0.5s", "CYCL", "900s"
+   .. tab-item:: Grids
 
-.. csv-table:: Academic cases: physics
-   :header: "Name", "Wind Advection", "Equations", "Surface", "Rad", "Turb", "Micro.", "Convection"
-   :widths: 5, 3, 3, 3, 3, 5, 5, 5
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20
 
-   "2Drelief", "CEN4TH", "DUR", "None", "None", "3D-DELT", "None", "None"
-   "3Drelief", "CEN4TH", "LHE + Boussinesq", "None", "None", "None", "None", "None"
-   "HYDRO", "CEN4TH", "DUR", "None", "None", "None", "None", "None"
-   "COLD_BUBBLE", "CEN4TH", "DUR", "None", "None", "None", "None", "None"
+         * - Name
+           - Dim.
+           - Nb pts
+           - Dx
+           - Dz
+
+         * - 2Drelief
+           - 2D
+           - 256x1x48
+           - 5000m
+           - 40m
+
+         * - 3Drelief
+           - 3D
+           - 128x96x72
+           - 2000m
+           - 250m
+
+         * - HYDRO
+           - 2D
+           - 90x1x121
+           - 2000m
+           - 250m
+
+         * - COLD_BUBBLE
+           - 2D
+           - 1024x1x128
+           - 50m
+           - 50m
+
+   .. tab-item:: Dynamics
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20 20
+
+         * - Name
+           - Wind Advection
+           - Equations
+           - Dt
+           - LBC
+           - Duration
+
+         * - 2Drelief
+           - CEN4TH
+           - DUR
+           - 60s
+           - OPEN (x) / CYCL (y)
+           - 3h
+
+         * - 3Drelief
+           - CEN4TH
+           - LHE + Boussinesq
+           - 80s
+           - OPEN
+           - 10000s
+
+         * - HYDRO
+           - CEN4TH
+           - DUR
+           - 10s
+           - CYCL
+           - 15000s
+
+         * - COLD_BUBBLE
+           - CEN4TH
+           - DUR
+           - 0.5s
+           - CYCL
+           - 900s
+
+   .. tab-item:: Physics
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20 20
+
+         * - Name
+           - Surface
+           - Rad.
+           - Turb.
+           - Micro.
+           - Convection
+
+         * - 2Drelief
+           - None
+           - None
+           - 3D-DELT
+           - None
+           - None
+
+         * - 3Drelief
+           - None
+           - None
+           - None
+           - None
+           - None
+
+         * - HYDRO
+           - None
+           - None
+           - None
+           - None
+           - None
+
+         * - COLD_BUBBLE
+           - None
+           - None
+           - None
+           - None
+           - None
 
 Applicative cases
 *************************
@@ -318,64 +420,553 @@ Applicative cases
    IDEAL/EOLIENNE-ADR/case_description.rst
    IDEAL/EOLIENNE-ALM/case_description.rst
 
-.. csv-table:: Applicative cases: grids and dynamics
-   :header: "Name", "Dim.", "Nb pts", "Dx", "Dz", "Dt", "LBC", "Duration"
-   :widths: 5, 3, 3, 3, 3, 5, 5, 5
+.. tab-set::
 
-   "COPT81", "2D", "320x1x46", "1250m", "72m", "10s / 5s", "OPEN (x)", "8h"
-   "SUPERCELL", "3D", "600x600x89", "500m", "10.9m", "2s (1s)", "OPEN", "3h"
-   "STERAO", "3D", "160x160x50", "1000m", "77m", "2.5s", "OPEN", "3h"
-   "KW78_ELEC", "3D", "40x40x30", "1000m", "500m", "2.5s", "OPEN", "1h"
-   "LIMA_2D", "2D", "180x1x50", "5000m", "60m", "10s", "OPEN (x)", "1h"
-   "FOG_1D", "1D", "1x1x40", "-", "30m", "3s", "CYCL", "18h"
-   "Reunion", "3D", "72x80x50", "1500m", "50m", "5s", "OPEN", "1200s"
-   "BLAZE (local)", "3D", "100x50x30", "25m", "10m", "1s / 2s", "OPEN", "600s"
-   "BLAZE_OROG", "3D", "200x30x80", "25m", "10m", "1s", "OPEN", "9000s"
-   "BLOWSNOW_c1b1D", "1D", "1x1x70", "-", "6m", "0.5s", "CYCL", "1200s"
-   "SNOW_BLOW", "3D", "60x60x70", "50m", "10m", "1.5s", "OPEN", "3h"
-   "OCEAN_LES", "3D", "128x128x100", "125m", "20m", "30s / 10s", "CYCL", "1h + 6h"
-   "", "3D", "320x240x100", "12.5m", "20m", "5s", "OPEN", "6h"
-   "IBM/CUBE_FLUME_4", "3D", "640x160x41", "3.12cm", "3.12cm", "0.0175s", "OPEN + recycling", "1000s"
-   "IBM/CYLINDER", "3D", "600x400x10", "10m", "10m", "2.5s", "OPEN + WALL", "100000s"
-   "IBM/ICIF_OBJ", "3D", "1200x1200x150", "1m", "1m", "0.04s", "OPEN", "100s"
-   "IBM/MUST", "3D", "1200x1200x40", "0.6m", "0.3m", "0.02s", "OPEN", "40s + 150s"
-   "", "3D", "600x600x40", "0.3m", "0.3m", "0.02s", "OPEN + recycling", "150s"
-   "RECYCLING", "3D", "200x200x125", "96m", "0.3m", "1.5s", "CYCL", "55.5h + 9999s"
-   "", "3D", "320x320x125", "24m", "0.3m", "0.3s", "OPEN + recycling", "9999s"
-   "EOLIENNE_FAST (ADNR, ALM)", "3D", "10x10x10", "100m", "100m", "1s / 0.1s", "CYCL", "10s"
-   "EOL/ADNR/01-1WT", "3D", "450x120x80", "10m", "10m", "1s", "CYCL", "3600s"
-   "EOL/ADNR/02-1WT, 03-2WT", "3D", "90x40x80", "50m", "10m", "5s", "CYCL", "3600s"
-   "", "3D", "250x100x80", "10m", "10m", "1s", "OPEN", "2400s"
-   "EOL/ADR/01_1WT_opti", "3D", "450x120x80", "10m", "10m", "1s", "CYCL", "306s"
-   "EOL/ALM/01_1WT_low_res", "3D", "900x240x160", "5m", "5m", "0.05s", "CYCL", "306.25s"
-   "EOL/ALM/02_1WT_high_res", "3D", "2250x600x168", "2m", "2m", "0.01s", "CYCL", "306.25s"
-   "EOL/ALM/03_2WT_and_Nest", "3D", "90x40x80", "50m", "10m", "5s / 1s", "CYCL", "3600s"
-   "", "3D", "250x100x80", "10m", "10m", "1s / 0.1s", "OPEN", "2400s"
+   .. tab-item:: Grids
 
-.. csv-table:: Applicative cases: physics
-   :header: "Name", "Wind Advection", "Surface", "Rad", "Turb", "Shallow Conv.", "Micro.", "Deep conv."
-   :widths: 5, 3, 3, 3, 5, 5, 5, 5
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20
 
-   "COPT81", "CEN4TH", "ideal flux (sea)", "None", "3D-DELT", "None", "ICE3 / LIMA", "None"
-   "SUPERCELL", "CEN4TH", "None", "None", "3D-DEAR", "None", "ICE4 / LIMA", "None"
-   "STERAO", "CEN4TH", "None", "None", "3D-DELT", "None", "ICE3 + electricity (ELE4)", "None"
-   "KW78_ELEC", "WENO5", "None", "None", "None", "None", "ICE3 / LIMA + electricity (ELE3 / ELE4)", "None"
-   "LIMA_2D", "CEN4TH", "None", "None", "3D-DELT", "None", "LIMA", "None"
-   "FOG_1D", "CEN4TH", "ISBA", "ECMW / ECRA", "1D-BL89", "None", "ICE3 / LIMA", "None"
-   "Reunion", "CEN4TH", "SURFEX (real PGD)", "ECMW", "1D-BL89", "None", "ICE3", "None"
-   "BLAZE (local)", "WENO3", "SURFEX + Blaze", "None", "None", "None", "None", "None"
-   "BLAZE_OROG", "CEN4TH", "SURFEX + Blaze", "None", "None", "None", "None", "None"
-   "BLOWSNOW_c1b1D", "WENO5", "ISBA-Crocus + blowing snow", "None", "1D-BL89", "None", "None", "None"
-   "SNOW_BLOW", "WENO5", "ISBA-Crocus + blowing snow", "FIXE", "3D-DEAR", "None", "ICE3", "None"
-   "OCEAN_LES", "CEN4TH", "surface cooling (ocean)", "None", "1D-DELT", "None", "None", "None"
-   "", "CEN4TH", "surface cooling (ocean)", "None", "3D-DELT", "None", "None", "None"
-   "IBM/CUBE_FLUME_4", "WENO5", "IBM", "None", "3D-DELT", "None", "None", "None"
-   "IBM/CYLINDER", "WENO5", "IBM", "None", "None", "None", "None", "None"
-   "IBM/ICIF_OBJ", "WENO5", "IBM + ideal flux", "None", "3D-DEAR", "None", "None", "None"
-   "IBM/MUST", "WENO5", "IBM", "None", "3D-DEAR", "None", "None", "None"
-   "RECYCLING", "CEN4TH", "SURFEX", "None", "3D-HM21", "None", "None", "None"
-   "EOLIENNE_FAST", "CEN4TH", "SURFEX", "None", "3D-DEAR", "None", "None", "None"
-   "EOL/ADNR/ADR/ALM", "CEN4TH", "SURFEX", "None", "3D-HM21", "None", "None", "None"
+         * - Name
+           - Dim.
+           - Nb pts
+           - Dx
+           - Dz
+
+         * - COPT81
+           - 2D
+           - 320x1x46
+           - 1250m
+           - 72m
+
+         * - SUPERCELL
+           - 3D
+           - 600x600x89
+           - 500m
+           - 10.9m
+
+         * - STERAO
+           - 3D
+           - 160x160x50
+           - 1000m
+           - 77m
+
+         * - KW78_ELEC
+           - 3D
+           - 40x40x30
+           - 1000m
+           - 500m
+
+         * - LIMA_2D
+           - 2D
+           - 180x1x50
+           - 5000m
+           - 60m
+
+         * - FOG_1D
+           - 1D
+           - 1x1x40
+           - -
+           - 30m
+
+         * - Reunion
+           - 3D
+           - 72x80x50
+           - 1500m
+           - 50m
+
+         * - BLAZE (local)
+           - 3D
+           - 100x50x30
+           - 25m
+           - 10m
+
+         * - BLAZE_OROG
+           - 3D
+           - 200x30x80
+           - 25m
+           - 10m
+
+         * - BLOWSNOW_c1b1D
+           - 1D
+           - 1x1x70
+           - -
+           - 6m
+
+         * - SNOW_BLOW
+           - 3D
+           - 60x60x70
+           - 50m
+           - 10m
+
+         * - OCEAN_LES
+           - 3D
+           - 128x128x100
+           - 125m
+           - 20m
+
+         * -
+           - 3D
+           - 320x240x100
+           - 12.5m
+           - 20m
+
+         * - IBM/CUBE_FLUME_4
+           - 3D
+           - 640x160x41
+           - 3.12cm
+           - 3.12cm
+
+         * - IBM/CYLINDER
+           - 3D
+           - 600x400x10
+           - 10m
+           - 10m
+
+         * - IBM/ICIF_OBJ
+           - 3D
+           - 1200x1200x150
+           - 1m
+           - 1m
+
+         * - IBM/MUST
+           - 3D
+           - 1200x1200x40
+           - 0.6m
+           - 0.3m
+
+         * -
+           - 3D
+           - 600x600x40
+           - 0.3m
+           - 0.3m
+
+         * - RECYCLING
+           - 3D
+           - 200x200x125
+           - 96m
+           - 0.3m
+
+         * -
+           - 3D
+           - 320x320x125
+           - 24m
+           - 0.3m
+
+         * - EOLIENNE_FAST (ADNR, ALM)
+           - 3D
+           - 10x10x10
+           - 100m
+           - 100m
+
+         * - EOL/ADNR/01-1WT
+           - 3D
+           - 450x120x80
+           - 10m
+           - 10m
+
+         * - EOL/ADNR/02-1WT, 03-2WT
+           - 3D
+           - 90x40x80
+           - 50m
+           - 10m
+
+         * -
+           - 3D
+           - 250x100x80
+           - 10m
+           - 10m
+
+         * - EOL/ADR/01_1WT_opti
+           - 3D
+           - 450x120x80
+           - 10m
+           - 10m
+
+         * - EOL/ALM/01_1WT_low_res
+           - 3D
+           - 900x240x160
+           - 5m
+           - 5m
+
+         * - EOL/ALM/02_1WT_high_res
+           - 3D
+           - 2250x600x168
+           - 2m
+           - 2m
+
+         * - EOL/ALM/03_2WT_and_Nest
+           - 3D
+           - 90x40x80
+           - 50m
+           - 10m
+
+         * -
+           - 3D
+           - 250x100x80
+           - 10m
+           - 10m
+
+   .. tab-item:: Dynamics
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20
+
+         * - Name
+           - Wind Advection
+           - Dt
+           - LBC
+           - Duration
+
+         * - COPT81
+           - CEN4TH
+           - 10s / 5s
+           - OPEN (x)
+           - 8h
+
+         * - SUPERCELL
+           - CEN4TH
+           - 2s (1s)
+           - OPEN
+           - 3h
+
+         * - STERAO
+           - CEN4TH
+           - 2.5s
+           - OPEN
+           - 3h
+
+         * - KW78_ELEC
+           - WENO5
+           - 2.5s
+           - OPEN
+           - 1h
+
+         * - LIMA_2D
+           - CEN4TH
+           - 10s
+           - OPEN (x)
+           - 1h
+
+         * - FOG_1D
+           - CEN4TH
+           - 3s
+           - CYCL
+           - 18h
+
+         * - Reunion
+           - CEN4TH
+           - 5s
+           - OPEN
+           - 1200s
+
+         * - BLAZE (local)
+           - WENO3
+           - 1s / 2s
+           - OPEN
+           - 600s
+
+         * - BLAZE_OROG
+           - CEN4TH
+           - 1s
+           - OPEN
+           - 9000s
+
+         * - BLOWSNOW_c1b1D
+           - WENO5
+           - 0.5s
+           - CYCL
+           - 1200s
+
+         * - SNOW_BLOW
+           - WENO5
+           - 1.5s
+           - OPEN
+           - 3h
+
+         * - OCEAN_LES
+           - CEN4TH
+           - 30s / 10s
+           - CYCL
+           - 1h + 6h
+
+         * -
+           - CEN4TH
+           - 5s
+           - OPEN
+           - 6h
+
+         * - IBM/CUBE_FLUME_4
+           - WENO5
+           - 0.0175s
+           - OPEN + recycling
+           - 1000s
+
+         * - IBM/CYLINDER
+           - WENO5
+           - 2.5s
+           - OPEN + WALL
+           - 100000s
+
+         * - IBM/ICIF_OBJ
+           - WENO5
+           - 0.04s
+           - OPEN
+           - 100s
+
+         * - IBM/MUST
+           - WENO5
+           - 0.02s
+           - OPEN
+           - 40s + 150s
+
+         * -
+           - WENO5
+           - 0.02s
+           - OPEN + recycling
+           - 150s
+
+         * - RECYCLING
+           - CEN4TH
+           - 1.5s
+           - CYCL
+           - 55.5h + 9999s
+
+         * -
+           - CEN4TH
+           - 0.3s
+           - OPEN + recycling
+           - 9999s
+
+         * - EOLIENNE_FAST (ADNR, ALM)
+           - CEN4TH
+           - 1s / 0.1s
+           - CYCL
+           - 10s
+
+         * - EOL/ADNR/01-1WT
+           - CEN4TH
+           - 1s
+           - CYCL
+           - 3600s
+
+         * - EOL/ADNR/02-1WT, 03-2WT
+           - CEN4TH
+           - 5s
+           - CYCL
+           - 3600s
+
+         * -
+           - CEN4TH
+           - 1s
+           - OPEN
+           - 2400s
+
+         * - EOL/ADR/01_1WT_opti
+           - CEN4TH
+           - 1s
+           - CYCL
+           - 306s
+
+         * - EOL/ALM/01_1WT_low_res
+           - CEN4TH
+           - 0.05s
+           - CYCL
+           - 306.25s
+
+         * - EOL/ALM/02_1WT_high_res
+           - CEN4TH
+           - 0.01s
+           - CYCL
+           - 306.25s
+
+         * - EOL/ALM/03_2WT_and_Nest
+           - CEN4TH
+           - 5s / 1s
+           - CYCL
+           - 3600s
+
+         * -
+           - CEN4TH
+           - 1s / 0.1s
+           - OPEN
+           - 2400s
+
+   .. tab-item:: Physics
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20 20 20
+
+         * - Name
+           - Surface
+           - Rad.
+           - Turb.
+           - Shallow conv.
+           - Micro.
+           - Deep conv.
+
+         * - COPT81
+           - ideal flux (sea)
+           - None
+           - 3D-DELT
+           - None
+           - ICE3 / LIMA
+           - None
+
+         * - SUPERCELL
+           - None
+           - None
+           - 3D-DEAR
+           - None
+           - ICE4 / LIMA
+           - None
+
+         * - STERAO
+           - None
+           - None
+           - 3D-DELT
+           - None
+           - ICE3 + electricity (ELE4)
+           - None
+
+         * - KW78_ELEC
+           - None
+           - None
+           - None
+           - None
+           - ICE3 / LIMA + electricity (ELE3 / ELE4)
+           - None
+
+         * - LIMA_2D
+           - None
+           - None
+           - 3D-DELT
+           - None
+           - LIMA
+           - None
+
+         * - FOG_1D
+           - ISBA
+           - ECMW / ECRA
+           - 1D-BL89
+           - None
+           - ICE3 / LIMA
+           - None
+
+         * - Reunion
+           - SURFEX (real PGD)
+           - ECMW
+           - 1D-BL89
+           - None
+           - ICE3
+           - None
+
+         * - BLAZE (local)
+           - SURFEX + Blaze
+           - None
+           - None
+           - None
+           - None
+           - None
+
+         * - BLAZE_OROG
+           - SURFEX + Blaze
+           - None
+           - None
+           - None
+           - None
+           - None
+
+         * - BLOWSNOW_c1b1D
+           - ISBA-Crocus + blowing snow
+           - None
+           - 1D-BL89
+           - None
+           - None
+           - None
+
+         * - SNOW_BLOW
+           - ISBA-Crocus + blowing snow
+           - FIXE
+           - 3D-DEAR
+           - None
+           - ICE3
+           - None
+
+         * - OCEAN_LES
+           - surface cooling (ocean)
+           - None
+           - 1D-DELT
+           - None
+           - None
+           - None
+
+         * -
+           - surface cooling (ocean)
+           - None
+           - 3D-DELT
+           - None
+           - None
+           - None
+
+         * - IBM/CUBE_FLUME_4
+           - IBM
+           - None
+           - 3D-DELT
+           - None
+           - None
+           - None
+
+         * - IBM/CYLINDER
+           - IBM
+           - None
+           - None
+           - None
+           - None
+           - None
+
+         * - IBM/ICIF_OBJ
+           - IBM + ideal flux
+           - None
+           - 3D-DEAR
+           - None
+           - None
+           - None
+
+         * - IBM/MUST
+           - IBM
+           - None
+           - 3D-DEAR
+           - None
+           - None
+           - None
+
+         * - RECYCLING
+           - SURFEX
+           - None
+           - 3D-HM21
+           - None
+           - None
+           - None
+
+         * - EOLIENNE_FAST
+           - SURFEX
+           - None
+           - 3D-DEAR
+           - None
+           - None
+           - None
+
+         * - EOL/ADNR/ADR/ALM
+           - SURFEX
+           - None
+           - 3D-HM21
+           - None
+           - None
+           - None
 
 
 Realistic cases
@@ -404,67 +995,627 @@ by PREP_REAL_CASE.
    REAL/TROCCINOX/case_description.rst
    REAL/XYNTHIA_2.5km/case_description.rst
 
-.. csv-table:: Realistic cases: grids and dynamics
-   :header: "Name", "Nb pts", "Dx", "Dz", "Dt", "Duration", "Date", "Init/Cpl", "Location"
-   :widths: 5, 3, 3, 3, 3, 2, 4, 5, 5
+.. tab-set::
 
-   "AZF_2M", "50x50x40", "2500m", "72m", "10s", "1h", "2001-09-21", "IFS", "South-West France"
-   "", "120x90x40", "500m", "72m", "2s", "", "", "", "Toulouse"
-   "BIOMAIDO", "60x60x45", "8000m", "60m", "30s", "6h", "2019-03-28", "IFS + CAMS", "La Réunion"
-   "", "60x60x45", "2000m", "60m", "6s", "", "", "", ""
-   "CHARMEX (MEGAN)", "20x20x61", "50km", "10m", "60s", "1h", "2014-06-30", "IFS + MOZART", "Western Europe"
-   "CHARMEX (NO_MEGAN)", "20x20x61", "50km", "10m", "30s", "12h", "2014-06-30", "IFS + MOZART", "Western Europe"
-   "", "16x16x61", "12.5km", "10m", "30s", "9h", "", "domain 1", ""
-   "CYCLONE", "240x240x70", "4000m", "25m", "5s", "48h", "", "ideal + bogus", "Indian Ocean (20°S)"
-   "DUST", "30x30x30", "30km", "100m", "120s", "72h", "2000-09-24", "IFS", "West Africa"
-   "FANNY", "250x225x40", "2500m", "72m", "10s to 60s", "24h", "2008-09-03", "AROME", "South-East France"
-   "FOG_3D", "300x300x34", "500m", "0.8m", "4s", "12h", "2009-02-27", "AROME", "Paris area"
-   "FOREFIRE/01_MERGING_FRONTS", "3D", "30x20x50", "80m", "40m", "0.5s", "OPEN", "1800s"
-   "HAIC", "360x250x70", "2500m", "30m", "10s", "24h", "2015-05-29", "AROME", "French Guiana"
-   "HAIC_LIMADUST", "256x256x70", "4000m", "20m", "3s", "18h", "2015-05-16", "IFS + CAMS", "French Guiana"
-   "ICART2M", "30x30x60", "15km", "60m", "120s", "6h", "2004-08-10", "IFS + MOCAGE", "North America (Great Lakes)"
-   "", "60x60x60", "2500m", "60m", "30s", "3h", "", "", ""
-   "ICCARE_CORSE", "300x300x70", "2000m", "40m", "12s / 5s", "30h", "2016-10-13", "IFS + CAMS", "Corsica"
-   "", "600x800x70", "500m", "40m", "4s / 1.7s", "", "", "", ""
-   "KMAP", "150x150x50", "32km", "60m", "5s", "12h", "1999-09-17", "IFS", "Alps (MAP IOP2a)"
-   "", "144x144x50", "8000m", "60m", "2.5s", "", "", "", ""
-   "", "160x160x50", "2000m", "60m", "1.25s", "", "", "", ""
-   "PANAME", "400x400x68", "1200m", "4m", "20s", "24h", "2023-07-12", "AROME", "Île-de-France - Paris"
-   "", "400x400x68", "300m", "4m", "5s", "", "", "", ""
-   "", "300x300x68", "100m", "4m", "1.7s", "", "", "", ""
-   "SALT", "160x90x50", "25km", "60m", "40s", "18h", "2018-01-18", "IFS", "South-West Indian Ocean"
-   "", "50x50x50", "5000m", "60m", "8s", "", "", "", "La Réunion"
-   "TROCCINOX", "100x100x70", "30km", "40m", "60s", "24h", "2005-02-04", "IFS", "South Brazil"
-   "XYNTHIA_2.5km", "225x225x46", "2500m", "18m", "4s", "9h", "2010-02-27", "ALADIN", "South-West France"
+   .. tab-item:: Grids
 
-.. csv-table:: Realistic cases: physics
-   :header: "Name", "Wind Advection", "Surface", "Rad", "Turb", "Shallow Conv.", "Micro.", "Deep conv.", "Aerosols / chemistry"
-   :widths: 5, 3, 3, 3, 5, 5, 5, 5, 5
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20
 
-   "AZF_2M", "CEN4TH", "SURFEX", "ECRA", "1D-BL89", "EDKF", "ICE3", "None", "PASPOL tracers"
-   "", "CEN4TH", "SURFEX", "ECRA", "1D-BL89", "None", "ICE3", "None", "PASPOL tracers"
-   "BIOMAIDO", "WENO5", "SURFEX", "ECMW", "1D-BL89", "EDKF", "LIMA", "None", "ReLACS + ORILAM + sea salt + DMS"
-   "CHARMEX", "WENO5", "SURFEX (+ MEGAN)", "ECMW", "1D-BL89", "EDKF", "ICE3", "KAFR", "ReLACS3 + ORILAM"
-   "CYCLONE", "CEN4TH", "SEAFLX ECUME + 1D ocean", "ECMW", "1D-BL89", "KAFR", "ICE3", "None", "None"
-   "DUST", "WENO5", "SURFEX (dust emission)", "ECMW", "1D-BL89", "KAFR", "ICE3", "KAFR", "dust"
-   "FANNY", "WENO5", "SURFEX", "ECMW / ECRA", "1D-BL89", "EDKF", "ICE3 / LIMA", "None", "None (CAMS for LIMA_CAMS)"
-   "FOG_3D", "CEN4TH", "SURFEX", "ECMW / ECRA", "1D-BL89", "None", "ICE3 / LIMA", "None", "None"
-   "FOREFIRE/01_MERGING_FRONTS", "CEN4TH", "SURFEX + ForeFire", "ECMW", "3D-DELT", "None", "ICE3", "None"
-   "HAIC", "CEN4TH", "SURFEX", "ECMW", "1D-BL89", "EDKF", "ICE3 / LIMA", "None", "None"
-   "HAIC_LIMADUST", "CEN4TH", "SURFEX", "ECRA", "1D-BL89", "EDKF", "LIMA", "None", "dust + CAMS"
-   "ICART2M", "default", "SURFEX", "ECMW", "1D-BL89", "EDKF", "ICE3", "KAFR", "ReLACS"
-   "", "default", "SURFEX", "ECMW", "1D-BL89", "EDKF", "ICE3", "None", "ReLACS"
-   "ICCARE_CORSE", "WENO5", "SURFEX", "ECMW", "1D-BL89", "EDKF", "LIMA", "None", "dust + sea salt"
-   "", "WENO5", "SURFEX", "ECMW", "3D-BL89", "None", "LIMA", "None", "dust + sea salt"
-   "KMAP", "WENO5", "SURFEX", "ECRA", "1D-BL89", "None", "ICE3", "KAFR", "None"
-   "", "WENO5", "SURFEX", "ECRA", "1D-BL89", "None", "ICE3", "KAFR", "None"
-   "", "WENO5", "SURFEX", "ECRA", "1D-BL89", "EDKF", "ICE3", "None", "None"
-   "PANAME", "WENO3", "SURFEX (TEB-BEM)", "ECMW", "1D-HM21", "EDKF", "ICE3", "None", "None"
-   "", "WENO3", "SURFEX (TEB-BEM)", "ECMW", "3D-HM21", "None", "ICE3", "None", "None"
-   "", "CEN4TH", "SURFEX (TEB-BEM)", "ECMW", "3D-HM21", "None", "ICE3", "None", "None"
-   "SALT", "CEN4TH", "SURFEX", "ECMW", "1D-BL89", "KAFR", "ICE3", "KAFR", "sea salt"
-   "TROCCINOX", "CEN4TH", "SURFEX", "ECMW", "1D-BL89", "None", "ICE3", "KAFR + LNOx", "None"
-   "XYNTHIA_2.5km", "CEN4TH", "SURFEX", "ECMW", "1D-BL89", "EDKF", "ICE3", "None", "None"
+         * - Name
+           - Nb pts
+           - Dx
+           - Dz
+           - Location
+
+         * - AZF_2M
+           - 50x50x40
+           - 2500m
+           - 72m
+           - South-West France
+
+         * -
+           - 120x90x40
+           - 500m
+           - 72m
+           - Toulouse
+
+         * - BIOMAIDO
+           - 60x60x45
+           - 8000m
+           - 60m
+           - La Réunion
+
+         * -
+           - 60x60x45
+           - 2000m
+           - 60m
+           -
+
+         * - CHARMEX (MEGAN)
+           - 20x20x61
+           - 50km
+           - 10m
+           - Western Europe
+
+         * - CHARMEX (NO_MEGAN)
+           - 20x20x61
+           - 50km
+           - 10m
+           - Western Europe
+
+         * -
+           - 16x16x61
+           - 12.5km
+           - 10m
+           -
+
+         * - CYCLONE
+           - 240x240x70
+           - 4000m
+           - 25m
+           - Indian Ocean (20°S)
+
+         * - DUST
+           - 30x30x30
+           - 30km
+           - 100m
+           - West Africa
+
+         * - FANNY
+           - 250x225x40
+           - 2500m
+           - 72m
+           - South-East France
+
+         * - FOG_3D
+           - 300x300x34
+           - 500m
+           - 0.8m
+           - Paris area
+
+         * - FOREFIRE/01_MERGING_FRONTS
+           - 30x20x50
+           - 80m
+           - 40m
+           -
+
+         * - HAIC
+           - 360x250x70
+           - 2500m
+           - 30m
+           - French Guiana
+
+         * - HAIC_LIMADUST
+           - 256x256x70
+           - 4000m
+           - 20m
+           - French Guiana
+
+         * - ICART2M
+           - 30x30x60
+           - 15km
+           - 60m
+           - North America (Great Lakes)
+
+         * -
+           - 60x60x60
+           - 2500m
+           - 60m
+           -
+
+         * - ICCARE_CORSE
+           - 300x300x70
+           - 2000m
+           - 40m
+           - Corsica
+
+         * -
+           - 600x800x70
+           - 500m
+           - 40m
+           -
+
+         * - KMAP
+           - 150x150x50
+           - 32km
+           - 60m
+           - Alps (MAP IOP2a)
+
+         * -
+           - 144x144x50
+           - 8000m
+           - 60m
+           -
+
+         * -
+           - 160x160x50
+           - 2000m
+           - 60m
+           -
+
+         * - PANAME
+           - 400x400x68
+           - 1200m
+           - 4m
+           - Île-de-France - Paris
+
+         * -
+           - 400x400x68
+           - 300m
+           - 4m
+           -
+
+         * -
+           - 300x300x68
+           - 100m
+           - 4m
+           -
+
+         * - SALT
+           - 160x90x50
+           - 25km
+           - 60m
+           - South-West Indian Ocean
+
+         * -
+           - 50x50x50
+           - 5000m
+           - 60m
+           - La Réunion
+
+         * - TROCCINOX
+           - 100x100x70
+           - 30km
+           - 40m
+           - South Brazil
+
+         * - XYNTHIA_2.5km
+           - 225x225x46
+           - 2500m
+           - 18m
+           - South-West France
+
+   .. tab-item:: Dynamics
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20 20
+
+         * - Name
+           - Wind Advection
+           - Dt
+           - Duration
+           - Date
+           - Init/Cpl
+
+         * - AZF_2M
+           - CEN4TH
+           - 10s
+           - 1h
+           - 2001-09-21
+           - IFS
+
+         * -
+           - CEN4TH
+           - 2s
+           -
+           -
+           -
+
+         * - BIOMAIDO
+           - WENO5
+           - 30s
+           - 6h
+           - 2019-03-28
+           - IFS + CAMS
+
+         * -
+           - WENO5
+           - 6s
+           -
+           -
+           -
+
+         * - CHARMEX (MEGAN)
+           - WENO5
+           - 60s
+           - 1h
+           - 2014-06-30
+           - IFS + MOZART
+
+         * - CHARMEX (NO_MEGAN)
+           - WENO5
+           - 30s
+           - 12h
+           - 2014-06-30
+           - IFS + MOZART
+
+         * -
+           - WENO5
+           - 30s
+           - 9h
+           -
+           - domain 1
+
+         * - CYCLONE
+           - CEN4TH
+           - 5s
+           - 48h
+           -
+           - ideal + bogus
+
+         * - DUST
+           - WENO5
+           - 120s
+           - 72h
+           - 2000-09-24
+           - IFS
+
+         * - FANNY
+           - WENO5
+           - 10s to 60s
+           - 24h
+           - 2008-09-03
+           - AROME
+
+         * - FOG_3D
+           - CEN4TH
+           - 4s
+           - 12h
+           - 2009-02-27
+           - AROME
+
+         * - FOREFIRE/01_MERGING_FRONTS
+           - CEN4TH
+           - 0.5s
+           - 1800s
+           -
+           -
+
+         * - HAIC
+           - CEN4TH
+           - 10s
+           - 24h
+           - 2015-05-29
+           - AROME
+
+         * - HAIC_LIMADUST
+           - CEN4TH
+           - 3s
+           - 18h
+           - 2015-05-16
+           - IFS + CAMS
+
+         * - ICART2M
+           - default
+           - 120s
+           - 6h
+           - 2004-08-10
+           - IFS + MOCAGE
+
+         * -
+           - default
+           - 30s
+           - 3h
+           -
+           -
+
+         * - ICCARE_CORSE
+           - WENO5
+           - 12s / 5s
+           - 30h
+           - 2016-10-13
+           - IFS + CAMS
+
+         * -
+           - WENO5
+           - 4s / 1.7s
+           -
+           -
+           -
+
+         * - KMAP
+           - WENO5
+           - 5s
+           - 12h
+           - 1999-09-17
+           - IFS
+
+         * -
+           - WENO5
+           - 2.5s
+           -
+           -
+           -
+
+         * -
+           - WENO5
+           - 1.25s
+           -
+           -
+           -
+
+         * - PANAME
+           - WENO3
+           - 20s
+           - 24h
+           - 2023-07-12
+           - AROME
+
+         * -
+           - WENO3
+           - 5s
+           -
+           -
+           -
+
+         * -
+           - CEN4TH
+           - 1.7s
+           -
+           -
+           -
+
+         * - SALT
+           - CEN4TH
+           - 40s
+           - 18h
+           - 2018-01-18
+           - IFS
+
+         * -
+           - CEN4TH
+           - 8s
+           -
+           -
+           -
+
+         * - TROCCINOX
+           - CEN4TH
+           - 60s
+           - 24h
+           - 2005-02-04
+           - IFS
+
+         * - XYNTHIA_2.5km
+           - CEN4TH
+           - 4s
+           - 9h
+           - 2010-02-27
+           - ALADIN
+
+   .. tab-item:: Physics
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20 20 20 20 20
+
+         * - Name
+           - Surface
+           - Rad.
+           - Turb.
+           - Shallow conv.
+           - Micro.
+           - Deep conv.
+           - Aerosols / chemistry
+
+         * - AZF_2M
+           - SURFEX
+           - ECRA
+           - 1D-BL89
+           - EDKF
+           - ICE3
+           - None
+           - PASPOL tracers
+
+         * -
+           - SURFEX
+           - ECRA
+           - 1D-BL89
+           - None
+           - ICE3
+           - None
+           - PASPOL tracers
+
+         * - BIOMAIDO
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - EDKF
+           - LIMA
+           - None
+           - ReLACS + ORILAM + sea salt + DMS
+
+         * - CHARMEX
+           - SURFEX (+ MEGAN)
+           - ECMW
+           - 1D-BL89
+           - EDKF
+           - ICE3
+           - KAFR
+           - ReLACS3 + ORILAM
+
+         * - CYCLONE
+           - SEAFLX ECUME + 1D ocean
+           - ECMW
+           - 1D-BL89
+           - KAFR
+           - ICE3
+           - None
+           - None
+
+         * - DUST
+           - SURFEX (dust emission)
+           - ECMW
+           - 1D-BL89
+           - KAFR
+           - ICE3
+           - KAFR
+           - dust
+
+         * - FANNY
+           - SURFEX
+           - ECMW / ECRA
+           - 1D-BL89
+           - EDKF
+           - ICE3 / LIMA
+           - None
+           - None (CAMS for LIMA_CAMS)
+
+         * - FOG_3D
+           - SURFEX
+           - ECMW / ECRA
+           - 1D-BL89
+           - None
+           - ICE3 / LIMA
+           - None
+           - None
+
+         * - FOREFIRE/01_MERGING_FRONTS
+           - SURFEX + ForeFire
+           - ECMW
+           - 3D-DELT
+           - None
+           - ICE3
+           - None
+           - None
+
+         * - HAIC
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - EDKF
+           - ICE3 / LIMA
+           - None
+           - None
+
+         * - HAIC_LIMADUST
+           - SURFEX
+           - ECRA
+           - 1D-BL89
+           - EDKF
+           - LIMA
+           - None
+           - dust + CAMS
+
+         * - ICART2M
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - EDKF
+           - ICE3
+           - KAFR
+           - ReLACS
+
+         * -
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - EDKF
+           - ICE3
+           - None
+           - ReLACS
+
+         * - ICCARE_CORSE
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - EDKF
+           - LIMA
+           - None
+           - dust + sea salt
+
+         * -
+           - SURFEX
+           - ECMW
+           - 3D-BL89
+           - None
+           - LIMA
+           - None
+           - dust + sea salt
+
+         * - KMAP
+           - SURFEX
+           - ECRA
+           - 1D-BL89
+           - None
+           - ICE3
+           - KAFR
+           - None
+
+         * -
+           - SURFEX
+           - ECRA
+           - 1D-BL89
+           - None
+           - ICE3
+           - KAFR
+           - None
+
+         * -
+           - SURFEX
+           - ECRA
+           - 1D-BL89
+           - EDKF
+           - ICE3
+           - None
+           - None
+
+         * - PANAME
+           - SURFEX (TEB-BEM)
+           - ECMW
+           - 1D-HM21
+           - EDKF
+           - ICE3
+           - None
+           - None
+
+         * -
+           - SURFEX (TEB-BEM)
+           - ECMW
+           - 3D-HM21
+           - None
+           - ICE3
+           - None
+           - None
+
+         * -
+           - SURFEX (TEB-BEM)
+           - ECMW
+           - 3D-HM21
+           - None
+           - ICE3
+           - None
+           - None
+
+         * - SALT
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - KAFR
+           - ICE3
+           - KAFR
+           - sea salt
+
+         * - TROCCINOX
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - None
+           - ICE3
+           - KAFR + LNOx
+           - None
+
+         * - XYNTHIA_2.5km
+           - SURFEX
+           - ECMW
+           - 1D-BL89
+           - EDKF
+           - ICE3
+           - None
+           - None
 
 Technical cases
 ---------------------
@@ -478,11 +1629,35 @@ Technical cases are demonstration use-cases of a specific technical pipeline.
    TECHNICAL/GRIB/case_description.rst
    TECHNICAL/STATIONS_PROF_BALLON_AIRCR_4doms/case_description.rst
 
-.. csv-table:: Technical cases
-   :header: "Name", "Location", "Domains", "Pipeline tested"
-   :widths: 5, 3, 5, 10
+.. tab-set::
 
-   "16JAN", "hpc", "36 km + 9 km", "real-case chain with SPAWNING of a child domain from an output during the run, two-way nesting, DIAG"
-   "DOUBLE_GRIDNESTING", "local", "7.5 km + 2.5 km then 2.5 km + 500 m", "two-domain simulation forced by another two-domain Meso-NH simulation (offline nesting)"
-   "GRIB", "hpc", "2.5 km", "PREP_REAL_CASE from all the supported GRIB sources (IFS, ERA5, ARPEGE, AROME, GFS, HRRR, ICON)"
-   "STATIONS_PROF_BALLON_AIRCR_4doms", "local", "10 / 5 / 2.5 / 1.25 km", "stations, profilers, probes, balloons and aircraft outputs across 4 nested domains and a restart"
+   .. tab-item:: Cases
+
+      .. list-table::
+         :header-rows: 1
+         :widths: 20 20 20 20
+
+         * - Name
+           - Location
+           - Domains
+           - Pipeline tested
+
+         * - 16JAN
+           - hpc
+           - 36 km + 9 km
+           - real-case chain with SPAWNING of a child domain from an output during the run, two-way nesting, DIAG
+
+         * - DOUBLE_GRIDNESTING
+           - local
+           - 7.5 km + 2.5 km then 2.5 km + 500 m
+           - two-domain simulation forced by another two-domain Meso-NH simulation (offline nesting)
+
+         * - GRIB
+           - hpc
+           - 2.5 km
+           - PREP_REAL_CASE from all the supported GRIB sources (IFS, ERA5, ARPEGE, AROME, GFS, HRRR, ICON)
+
+         * - STATIONS_PROF_BALLON_AIRCR_4doms
+           - local
+           - 10 / 5 / 2.5 / 1.25 km
+           - stations, profilers, probes, balloons and aircraft outputs across 4 nested domains and a restart
