@@ -183,3 +183,17 @@ A bugfix release contains a sufficient number of minor bugfixes to justify a new
 .. warning::
 
    Contributions of branches with major developments would be declined and postponed to the next call of contributions for a major release.
+
+Parallelization
+*****************************************************************************
+
+Meso-NH runs on distributed-memory computers with MPI, using a 2D horizontal domain decomposition. Any development must work
+whatever the number of processes, and give the same results. The parallelization from a developer's point of view (domain
+decomposition, halo exchanges, boundary conditions, global operations, grid-nesting and pressure solver communications, coding rules)
+is described in a dedicated page: :ref:`parallelization`.
+
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+
+   parallelization.rst
