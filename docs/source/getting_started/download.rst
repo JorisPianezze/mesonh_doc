@@ -256,10 +256,12 @@ Releases
    :header: "Date", "Tarball", "Git tag", "Release note"
    :widths: 30, 40, 40, 40
    
+   "15/12/2026", "`6-0-2 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/archive/PACK-MNH-V6-0-2/mesonh-code-PACK-MNH-V6-0-2.tar.gz>`_", "`PACK-MNH-V6-0-2 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V6-0-2?ref_type=tags>`_", ":ref:`6-0-2 <release_note_575_602>`"
    "10/07/2026", "`6-0-1 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/archive/PACK-MNH-V6-0-1/mesonh-code-PACK-MNH-V6-0-1.tar.gz>`_", "`PACK-MNH-V6-0-1 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V6-0-1?ref_type=tags>`_", ":ref:`6-0-1 <release_note_601>`"
    "19/03/2026", "`6-0-0 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/archive/PACK-MNH-V6-0-0/mesonh-code-PACK-MNH-V6-0-0.tar.gz>`_", "`PACK-MNH-V6-0-0 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V6-0-0?ref_type=tags>`_", ":ref:`6-0-0 <release_note_600>`"
    "","","",""
-   "11/08/2026", "`5-7-4 <https://zenodo.org/records/21991717/files/mesonh-code-PACK-MNH-V5-7-4.tar.gz?download=1>`_", "`PACK-MNH-V5-7-4 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V5-7-4?ref_type=tags>`_", ":ref:`5-7-4 <release_note_574>`"
+   "15/12/2026", "`5-7-5 <https://zenodo.org/records/21991717/files/mesonh-code-PACK-MNH-V5-7-5.tar.gz?download=1>`_", "`PACK-MNH-V5-7-5 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V5-7-5?ref_type=tags>`_", ":ref:`5-7-5 <release_note_575_602>`"
+   "11/08/2026", "`5-7-4 <https://zenodo.org/records/21991717/files/mesonh-code-PACK-MNH-V5-7-4.tar.gz?download=1>`_", "`PACK-MNH-V5-7-4 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V5-7_4?ref_type=tags>`_", ":ref:`5_7_4 <release_note_574>`"
    "04/05/2026", "`5-7-3 <https://zenodo.org/records/20443603/files/mesonh-code-PACK-MNH-V5-7-3.tar.gz?download=1>`_", "`PACK-MNH-V5-7-3 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V5-7-3?ref_type=tags>`_", ":ref:`5-7-3 <release_note_573>`"
    "16/05/2025", "`5-7-2 <https://zenodo.org/records/15698760/files/MNH-V5-7-2.tar.gz?download=1>`_", "`PACK-MNH-V5-7-2 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V5-7-2?ref_type=tags>`_", ":ref:`5-7-2 <release_note_572>`"
    "04/09/2024", "`5-7-1 <https://zenodo.org/records/15095131/files/MNH-V5-7-1.tar.gz?download=1>`_", "`PACK-MNH-V5-7-1 <https://src.koda.cnrs.fr/mesonh/mesonh-code/-/tree/PACK-MNH-V5-7-1?ref_type=tags>`_", "`5-7-1 <http://mesonh.aero.obs-mip.fr/mesonh57/Download?action=AttachFile&do=view&target=WHY_BUGFIX_571.pdf>`_"
