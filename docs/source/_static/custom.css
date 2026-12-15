@@ -16,3 +16,15 @@ div.treeview ul, div.treeview ul li {
 .text-gray {
     color: gray;
 }
+
+/* Tables that wrap their text instead of scrolling horizontally
+   (sphinx_rtd_theme forces white-space: nowrap on table cells).
+   Usage: add ":class: wrap-table" to a list-table. */
+.wy-table-responsive table.wrap-table {
+    width: 100%;
+}
+.wy-table-responsive table.wrap-table td,
+.wy-table-responsive table.wrap-table th {
+    white-space: normal;
+    vertical-align: top;
+}
