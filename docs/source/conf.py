@@ -71,7 +71,7 @@ author    = 'Meso-NH\'s support'
 
 # Meso-NH version documented by this branch: the only line to change at a release.
 # Also used by rst_prolog below, and read by tools/update_docs.sh of the Meso-NH repository.
-mnh_version = (6, 0, 1)
+mnh_version = (6, 0, 2)
 _x, _y, _z = mnh_version
 version = f'{_x}.{_y}'        # short X.Y
 release = f'{_x}.{_y}.{_z}'   # full X.Y.Z
